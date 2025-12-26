@@ -29,7 +29,7 @@ Vibe Coding MCP는 이 문제를 해결합니다:
 • Notion, GitHub Wiki, Confluence, Slack, Discord로 원클릭 발행
 
 설치:
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 
 TypeScript로 작성되었고, MIT 라이선스 오픈소스입니다.
 ```

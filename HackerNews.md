@@ -59,7 +59,7 @@ Technical details:
 - Security: path traversal prevention, SSRF protection, input sanitization
 
 Install:
-  claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+  claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 
 Would love feedback on the approach and any feature requests. Happy to answer questions about the implementation.
 ```

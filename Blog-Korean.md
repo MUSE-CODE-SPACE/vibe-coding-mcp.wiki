@@ -65,7 +65,7 @@ AST 기반 코드 분석으로 아름다운 Mermaid 다이어그램을 생성합
 
 Claude Code 사용 시:
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 Claude Desktop 사용 시 설정 파일에 추가:

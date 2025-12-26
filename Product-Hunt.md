@@ -60,7 +60,7 @@ Vibe Coding MCP captures everything automatically:
 
 **Getting Started:**
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 Built with love for the AI coding community. Would love your feedback! 💜

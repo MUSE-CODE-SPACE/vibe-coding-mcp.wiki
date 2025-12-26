@@ -55,7 +55,7 @@ Claude랑 몇 시간 동안 신나게 코딩했습니다.
 ### Claude Code 사용자
 
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 끝입니다. 진짜로.

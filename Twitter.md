@@ -75,7 +75,7 @@ Claude에게 말만 하면:
 ```
 설치 30초 컷:
 
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 
 Claude Desktop도 지원합니다
 ```
@@ -168,7 +168,7 @@ Features:
 ```
 Install in 30 seconds:
 
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 
 Works with Claude Desktop too!
 ```

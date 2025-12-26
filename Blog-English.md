@@ -65,7 +65,7 @@ One-click publishing to:
 
 With Claude Code:
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 With Claude Desktop, add to your config:

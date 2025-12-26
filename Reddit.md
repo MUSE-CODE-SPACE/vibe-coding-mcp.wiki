@@ -52,7 +52,7 @@ And it handles everything automatically.
 ## Install (30 seconds)
 
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 ## Links
@@ -101,7 +101,7 @@ Been working on an MCP server that solves the "I'll document it later" problem w
 ## Quick install
 
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 GitHub: https://github.com/MUSE-CODE-SPACE/vibe-coding-mcp
@@ -142,7 +142,7 @@ Just tell Claude "collect today's code and generate a README" - it handles every
 
 **Links:**
 - GitHub: https://github.com/MUSE-CODE-SPACE/vibe-coding-mcp
-- Install: `claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp`
+- Install: `claude mcp add vibe-coding-mcp npx vibe-coding-mcp`
 
 MIT licensed, open source. Feedback welcome!
 ```
