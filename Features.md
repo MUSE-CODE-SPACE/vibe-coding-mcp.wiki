@@ -1,0 +1,127 @@
+# Features
+
+## Tools Overview
+
+Vibe Coding MCP provides 7 tools for complete documentation workflow:
+
+### 1. Code Context Collection (`muse_collect_code_context`)
+
+Collects and structures code blocks with conversation context.
+
+**Use Cases:**
+- Gathering code snippets from a coding session
+- Creating structured context for documentation
+- Building a code history for the session
+
+### 2. Design Decision Summary (`muse_summarize_design_decisions`)
+
+Extracts architectural and design decisions from conversation logs.
+
+**Captured Information:**
+- Decision title and description
+- Rationale for the decision
+- Alternative options considered
+- Category (architecture, library, pattern, etc.)
+
+### 3. Document Generation (`muse_generate_dev_document`)
+
+Generates various types of development documents.
+
+**Document Types:**
+| Type | Description |
+|------|-------------|
+| README | Project introduction and quick start |
+| DESIGN | Design decisions and architecture overview |
+| TUTORIAL | Step-by-step guides |
+| CHANGELOG | Version history and changes |
+| API | API reference documentation |
+| ARCHITECTURE | System architecture documentation |
+
+### 4. Platform Normalization (`muse_normalize_for_platform`)
+
+Converts Markdown to platform-specific formats.
+
+**Supported Conversions:**
+- Notion: Block-based structure
+- GitHub Wiki: Wiki links and syntax
+- Obsidian: Frontmatter and wiki links
+
+### 5. Document Publishing (`muse_publish_document`)
+
+Publishes documents to external platforms.
+
+**Supported Platforms:**
+- Notion
+- GitHub Wiki
+- Obsidian
+- Confluence
+- Slack
+- Discord
+
+### 6. Session Logging (`muse_create_session_log`)
+
+Creates comprehensive session logs.
+
+**Log Types:**
+- Daily logs
+- Session-based logs
+- Feature-specific logs
+
+### 7. Code Analysis (`muse_analyze_code`)
+
+AST-based code analysis with diagram generation.
+
+**Supported Languages:**
+- TypeScript/JavaScript
+- Python
+- Go
+
+**Diagram Types:**
+- Class diagrams
+- Flowcharts
+- Sequence diagrams
+- ER diagrams
+- Architecture diagrams
+
+## Additional Features
+
+### Multi-language Support
+- Korean
+- English
+
+### Performance Optimizations
+- LRU cache for repeated operations
+- Regex cache for pattern matching
+- AST memoization for code analysis
+
+### Security Features
+- Path traversal prevention
+- SSRF protection
+- Command injection prevention
+- Network timeout and retry
+
+## Demo Scenarios
+
+### Generate README and Publish to Notion
+
+```
+User: Collect the code we wrote today and create a README, then publish to Notion.
+
+Claude: [Uses collect_code_context → generate_dev_document → normalize_for_platform → publish_document]
+```
+
+### Create Design Decision Docs
+
+```
+User: Summarize our design decisions and publish to GitHub Wiki.
+
+Claude: [Uses summarize_design_decisions → generate_dev_document → normalize_for_platform → publish_document]
+```
+
+### Daily Vibe Coding Log
+
+```
+User: Create a session log for today's work.
+
+Claude: [Uses collect_code_context → create_session_log]
+```
