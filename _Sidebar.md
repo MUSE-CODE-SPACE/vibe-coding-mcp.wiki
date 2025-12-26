@@ -1,22 +1,24 @@
 # Vibe Coding MCP
 
-## Getting Started
+## Getting Started (EN)
 - [Home](Home)
 - [Installation](Installation)
 - [Features](Features)
 
-## Reference
+## 시작하기 (한글)
+- [홈](Home-KR)
+- [설치](Installation-KR)
+- [기능](Features-KR)
+
+## Reference (EN)
 - [API Reference](API-Reference)
 - [Platform Configuration](Platform-Configuration)
 - [Security](Security)
 
-## Platform Guides (한글)
-- [Notion](Platform-Notion)
-- [GitHub Wiki](Platform-GitHub-Wiki)
-- [Obsidian](Platform-Obsidian)
-- [Confluence](Platform-Confluence)
-- [Slack](Platform-Slack)
-- [Discord](Platform-Discord)
+## 레퍼런스 (한글)
+- [API 레퍼런스](API-Reference-KR)
+- [플랫폼 설정](Platform-Configuration-KR)
+- [보안](Security-KR)
 
 ## Platform Guides (EN)
 - [Notion](Platform-Notion-EN)
@@ -25,6 +27,14 @@
 - [Confluence](Platform-Confluence-EN)
 - [Slack](Platform-Slack-EN)
 - [Discord](Platform-Discord-EN)
+
+## 플랫폼 가이드 (한글)
+- [Notion](Platform-Notion)
+- [GitHub Wiki](Platform-GitHub-Wiki)
+- [Obsidian](Platform-Obsidian)
+- [Confluence](Platform-Confluence)
+- [Slack](Platform-Slack)
+- [Discord](Platform-Discord)
 
 ## Resources
 - [Blog (EN)](Blog-English)
