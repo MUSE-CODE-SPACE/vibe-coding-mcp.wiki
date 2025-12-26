@@ -10,13 +10,21 @@
 - [[Platform-Configuration|Platform Configuration]]
 - [[Security]]
 
-**Platform Guides**
+**Platform Guides (한글)**
 - [[Platform-Notion|Notion]]
 - [[Platform-GitHub-Wiki|GitHub Wiki]]
 - [[Platform-Obsidian|Obsidian]]
 - [[Platform-Confluence|Confluence]]
 - [[Platform-Slack|Slack]]
 - [[Platform-Discord|Discord]]
+
+**Platform Guides (EN)**
+- [[Platform-Notion-EN|Notion]]
+- [[Platform-GitHub-Wiki-EN|GitHub Wiki]]
+- [[Platform-Obsidian-EN|Obsidian]]
+- [[Platform-Confluence-EN|Confluence]]
+- [[Platform-Slack-EN|Slack]]
+- [[Platform-Discord-EN|Discord]]
 
 **Resources**
 - [[Blog-English|Blog (EN)]]
