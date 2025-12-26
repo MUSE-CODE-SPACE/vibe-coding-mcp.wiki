@@ -1,3 +1,5 @@
+# Vibe Coding MCP
+
 ## Navigation
 
 **Getting Started**
