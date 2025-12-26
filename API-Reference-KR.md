@@ -1,6 +1,6 @@
 # API 레퍼런스
 
-8개 MUSE 도구에 대한 상세 문서입니다.
+10개 MUSE 도구에 대한 상세 문서입니다.
 
 ## muse_collect_code_context
 
@@ -337,3 +337,165 @@
 ### 저장 위치
 
 세션은 `~/.vibe-coding-mcp/sessions/`에 JSON 파일로 저장됩니다.
+
+---
+
+## muse_export_session
+
+세션을 Markdown, JSON, HTML 형식으로 내보내기합니다. (v2.7)
+
+### 파라미터
+
+| 파라미터 | 타입 | 필수 | 기본값 | 설명 |
+|----------|------|------|--------|------|
+| `sessionIds` | string[] | 아니오 | 전체 | 내보낼 특정 세션 ID |
+| `format` | string | 예 | - | 내보내기 형식 (markdown/json/html) |
+| `outputPath` | string | 아니오 | - | 저장할 파일 경로 |
+| `includeMetadata` | boolean | 아니오 | true | 세션 메타데이터 포함 |
+| `includeCodeBlocks` | boolean | 아니오 | true | 코드 블록 포함 |
+| `includeDesignDecisions` | boolean | 아니오 | true | 설계 결정 포함 |
+| `template` | string | 아니오 | "default" | 템플릿 스타일 |
+| `title` | string | 아니오 | - | 커스텀 제목 |
+| `bundleMultiple` | boolean | 아니오 | true | 여러 세션 번들 |
+
+### 템플릿
+
+| 템플릿 | 설명 |
+|--------|------|
+| `default` | 주요 정보가 균형있게 포함된 형식 |
+| `minimal` | 부가 정보 없이 간결한 출력 |
+| `detailed` | 모든 메타데이터를 포함한 전체 정보 |
+| `report` | 목차가 포함된 공식 보고서 형식 |
+
+### 예시: Markdown으로 내보내기
+
+```json
+{
+  "format": "markdown",
+  "template": "detailed",
+  "includeCodeBlocks": true,
+  "includeDesignDecisions": true,
+  "title": "내 코딩 세션"
+}
+```
+
+### 응답
+
+```typescript
+{
+  success: boolean;
+  format: string;
+  sessionCount: number;
+  content?: string;       // 내보낸 콘텐츠
+  filePath?: string;      // outputPath 제공시
+  error?: string;
+}
+```
+
+---
+
+## muse_project_profile
+
+프로젝트별 설정 및 구성을 관리합니다. (v2.7)
+
+### 파라미터
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|----------|------|------|------|
+| `action` | string | 예 | 수행할 액션 |
+| `profileId` | string | 조건부 | 프로필 ID (get/update/delete/setActive/clone용) |
+| `name` | string | 조건부 | 프로필 이름 (create용, 또는 이름으로 조회) |
+| `newName` | string | 조건부 | 복제할 프로필 새 이름 |
+| `description` | string | 아니오 | 프로필 설명 |
+| `projectPath` | string | 아니오 | 프로젝트 디렉토리 경로 |
+| `repository` | string | 아니오 | 저장소 URL |
+| `version` | string | 아니오 | 프로젝트 버전 |
+| `publishing` | object | 아니오 | 발행 설정 |
+| `codeAnalysis` | object | 아니오 | 코드 분석 설정 |
+| `documentation` | object | 아니오 | 문서화 설정 |
+| `defaultTags` | string[] | 아니오 | 세션 기본 태그 |
+| `team` | object | 아니오 | 팀 정보 |
+
+### 액션
+
+| 액션 | 필수 파라미터 | 설명 |
+|------|---------------|------|
+| `create` | name | 새 프로필 생성 |
+| `get` | profileId 또는 name | 프로필 조회 |
+| `update` | profileId | 프로필 설정 업데이트 |
+| `delete` | profileId | 프로필 삭제 |
+| `list` | - | 페이지네이션으로 모든 프로필 목록 |
+| `setActive` | profileId | 활성 프로필 설정 |
+| `getActive` | - | 현재 활성 프로필 가져오기 |
+| `clone` | profileId, newName | 기존 프로필 복제 |
+
+### 설정 객체
+
+**발행 설정:**
+```typescript
+{
+  defaultPlatform?: "notion" | "github-wiki" | "obsidian" | "confluence" | "slack" | "discord";
+  autoPublish?: boolean;
+  notionDatabaseId?: string;
+  obsidianVaultPath?: string;
+}
+```
+
+**코드 분석 설정:**
+```typescript
+{
+  defaultLanguage?: "typescript" | "python" | "go" | "javascript";
+  defaultDiagramTypes?: ("class" | "flowchart" | "sequence" | "er" | "architecture")[];
+  useAI?: boolean;
+}
+```
+
+**문서화 설정:**
+```typescript
+{
+  defaultDocType?: "README" | "DESIGN" | "TUTORIAL" | "CHANGELOG" | "API" | "ARCHITECTURE";
+  language?: "en" | "ko";
+  author?: string;
+  includeTableOfContents?: boolean;
+}
+```
+
+### 예시: 프로필 생성
+
+```json
+{
+  "action": "create",
+  "name": "내 프로젝트",
+  "description": "메인 프로젝트 프로필",
+  "publishing": {
+    "defaultPlatform": "notion",
+    "autoPublish": false
+  },
+  "codeAnalysis": {
+    "defaultLanguage": "typescript",
+    "useAI": true
+  },
+  "documentation": {
+    "language": "ko",
+    "author": "개발자"
+  }
+}
+```
+
+### 응답
+
+```typescript
+{
+  success: boolean;
+  action: string;
+  profile?: ProjectProfile;     // create/get/update/setActive/getActive/clone 시
+  profiles?: ProjectProfile[];  // list 시
+  total?: number;               // list 시
+  message?: string;
+  error?: string;
+}
+```
+
+### 저장 위치
+
+프로필은 `~/.vibe-coding-mcp/profiles/`에 JSON 파일로 저장됩니다.

@@ -1,6 +1,6 @@
 # API Reference
 
-Detailed documentation for all 8 MUSE tools.
+Detailed documentation for all 10 MUSE tools.
 
 ## muse_collect_code_context
 
@@ -359,3 +359,191 @@ Manages vibe coding session history - save, retrieve, search, and manage past se
 ### Storage Location
 
 Sessions are stored in `~/.vibe-coding-mcp/sessions/` as JSON files.
+
+---
+
+## muse_export_session
+
+Exports sessions to Markdown, JSON, or HTML formats. (v2.7)
+
+### Parameters
+
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `sessionIds` | string[] | No | all | Specific session IDs to export |
+| `format` | string | Yes | - | Export format (markdown/json/html) |
+| `outputPath` | string | No | - | File path to save export |
+| `includeMetadata` | boolean | No | true | Include session metadata |
+| `includeCodeBlocks` | boolean | No | true | Include code blocks |
+| `includeDesignDecisions` | boolean | No | true | Include design decisions |
+| `template` | string | No | "default" | Template style |
+| `title` | string | No | - | Custom export title |
+| `bundleMultiple` | boolean | No | true | Bundle multiple sessions |
+
+### Templates
+
+| Template | Description |
+|----------|-------------|
+| `default` | Balanced format with key information |
+| `minimal` | Concise output without extras |
+| `detailed` | Full information including all metadata |
+| `report` | Formal report format with table of contents |
+
+### Example: Export as Markdown
+
+```json
+{
+  "format": "markdown",
+  "template": "detailed",
+  "includeCodeBlocks": true,
+  "includeDesignDecisions": true,
+  "title": "My Coding Sessions"
+}
+```
+
+### Example: Export to JSON File
+
+```json
+{
+  "format": "json",
+  "outputPath": "/path/to/export.json",
+  "includeMetadata": true
+}
+```
+
+### Response
+
+```typescript
+{
+  success: boolean;
+  format: string;
+  sessionCount: number;
+  content?: string;       // Exported content
+  filePath?: string;      // When outputPath is provided
+  error?: string;
+}
+```
+
+---
+
+## muse_project_profile
+
+Manages project-specific configurations and settings. (v2.7)
+
+### Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `action` | string | Yes | Action to perform |
+| `profileId` | string | Conditional | Profile ID (for get/update/delete/setActive/clone) |
+| `name` | string | Conditional | Profile name (for create, or get by name) |
+| `newName` | string | Conditional | New name for cloned profile |
+| `description` | string | No | Profile description |
+| `projectPath` | string | No | Path to project directory |
+| `repository` | string | No | Repository URL |
+| `version` | string | No | Project version |
+| `publishing` | object | No | Publishing configuration |
+| `codeAnalysis` | object | No | Code analysis configuration |
+| `documentation` | object | No | Documentation configuration |
+| `defaultTags` | string[] | No | Default tags for sessions |
+| `team` | object | No | Team information |
+| `limit` | number | No | Max results for list (default: 50) |
+| `offset` | number | No | Skip results for list (default: 0) |
+| `sortBy` | string | No | Sort field (name/createdAt/updatedAt) |
+| `sortOrder` | string | No | Sort order (asc/desc) |
+
+### Actions
+
+| Action | Required Params | Description |
+|--------|-----------------|-------------|
+| `create` | name | Create a new profile |
+| `get` | profileId or name | Retrieve a profile |
+| `update` | profileId | Update profile settings |
+| `delete` | profileId | Delete a profile |
+| `list` | - | List all profiles with pagination |
+| `setActive` | profileId | Set the active profile |
+| `getActive` | - | Get the current active profile |
+| `clone` | profileId, newName | Clone an existing profile |
+
+### Configuration Objects
+
+**Publishing Configuration:**
+```typescript
+{
+  defaultPlatform?: "notion" | "github-wiki" | "obsidian" | "confluence" | "slack" | "discord";
+  autoPublish?: boolean;
+  notionDatabaseId?: string;
+  obsidianVaultPath?: string;
+  slackWebhookUrl?: string;
+  discordWebhookUrl?: string;
+}
+```
+
+**Code Analysis Configuration:**
+```typescript
+{
+  defaultLanguage?: "typescript" | "python" | "go" | "javascript";
+  defaultDiagramTypes?: ("class" | "flowchart" | "sequence" | "er" | "architecture")[];
+  useAI?: boolean;
+}
+```
+
+**Documentation Configuration:**
+```typescript
+{
+  defaultDocType?: "README" | "DESIGN" | "TUTORIAL" | "CHANGELOG" | "API" | "ARCHITECTURE";
+  language?: "en" | "ko";
+  author?: string;
+  includeTableOfContents?: boolean;
+}
+```
+
+### Example: Create Profile
+
+```json
+{
+  "action": "create",
+  "name": "My Project",
+  "description": "Main project profile",
+  "projectPath": "/path/to/project",
+  "publishing": {
+    "defaultPlatform": "notion",
+    "autoPublish": false
+  },
+  "codeAnalysis": {
+    "defaultLanguage": "typescript",
+    "useAI": true
+  },
+  "documentation": {
+    "language": "en",
+    "author": "Developer"
+  }
+}
+```
+
+### Example: Set Active Profile
+
+```json
+{
+  "action": "setActive",
+  "profileId": "profile-123"
+}
+```
+
+### Response
+
+```typescript
+{
+  success: boolean;
+  action: string;
+  profile?: ProjectProfile;     // For create/get/update/setActive/getActive/clone
+  profiles?: ProjectProfile[];  // For list
+  total?: number;               // For list
+  message?: string;
+  error?: string;
+}
+```
+
+### Storage Location
+
+Profiles are stored in `~/.vibe-coding-mcp/profiles/` as JSON files.

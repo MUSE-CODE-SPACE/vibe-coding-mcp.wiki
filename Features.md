@@ -2,7 +2,7 @@
 
 ## Tools Overview
 
-Vibe Coding MCP provides 8 tools for complete documentation workflow:
+Vibe Coding MCP provides 10 tools for complete documentation workflow:
 
 ### 1. Code Context Collection (`muse_collect_code_context`)
 
@@ -116,6 +116,47 @@ Manages vibe coding session history for persistent storage and retrieval.
 - Pagination and sorting support
 - Storage statistics and insights
 
+### 9. Session Export (`muse_export_session`) - v2.7
+
+Exports sessions to various formats for sharing and archival.
+
+**Export Formats:**
+- `markdown` - Markdown document with full structure
+- `json` - Structured JSON for programmatic use
+- `html` - Standalone HTML page with styling
+
+**Templates:**
+- `default` - Balanced information
+- `minimal` - Concise output
+- `detailed` - Full information with all metadata
+- `report` - Formal report format
+
+**Features:**
+- Export single or multiple sessions
+- Optional code blocks and design decisions inclusion
+- Custom titles and output paths
+- Bundle multiple sessions into one document
+
+### 10. Project Profile (`muse_project_profile`) - v2.7
+
+Manages project-specific configurations and settings.
+
+**Actions:**
+- `create` - Create a new project profile
+- `get` - Retrieve a profile by ID or name
+- `update` - Update profile settings
+- `delete` - Remove a profile
+- `list` - List all profiles with pagination
+- `setActive` - Set the active profile
+- `getActive` - Get the current active profile
+- `clone` - Clone an existing profile
+
+**Configuration Areas:**
+- **Publishing**: Default platform, auto-publish settings
+- **Code Analysis**: Default language, diagram types, AI mode
+- **Documentation**: Default doc type, language, author info
+- **Team**: Project team members and roles
+
 ## Additional Features
 
 ### Multi-language Support
@@ -152,6 +193,15 @@ Manages vibe coding session history for persistent storage and retrieval.
 - **Search & Filter**: Find past sessions by keyword, tags, or date
 - **Statistics**: Track total sessions, code contexts, and design decisions
 - **Cross-Session Learning**: Reference past sessions for consistent development
+
+### Session Export & Project Profiles (v2.7)
+- **Session Export**: Export sessions to Markdown, JSON, or HTML formats
+- **Multiple Templates**: Default, minimal, detailed, and report templates
+- **Project Profiles**: Manage project-specific settings and configurations
+- **Publishing Config**: Default platforms and settings per project
+- **Code Analysis Config**: Language preferences and diagram types
+- **Documentation Config**: Default document types, language, author info
+- **Team Management**: Store team member information per project
 
 ## Demo Scenarios
 
@@ -191,4 +241,20 @@ Claude: [Uses collect_code_context → summarize_design_decisions → session_hi
 User: Find all sessions related to authentication.
 
 Claude: [Uses session_history(search, keyword="authentication")]
+```
+
+### Export Session as Report (v2.7)
+
+```
+User: Export all my sessions as a detailed report.
+
+Claude: [Uses export_session(format="markdown", template="report")]
+```
+
+### Setup Project Profile (v2.7)
+
+```
+User: Create a profile for this project with Notion publishing enabled.
+
+Claude: [Uses project_profile(action="create", name="MyProject", publishing={defaultPlatform: "notion"})]
 ```
