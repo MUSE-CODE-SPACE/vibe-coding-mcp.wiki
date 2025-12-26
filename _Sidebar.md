@@ -1,36 +1,36 @@
 # Vibe Coding MCP
 
-## Navigation
+## Getting Started
+- [Home](Home)
+- [Installation](Installation)
+- [Features](Features)
 
-**Getting Started**
-- [[Home]]
-- [[Installation]]
-- [[Features]]
+## Reference
+- [API Reference](API-Reference)
+- [Platform Configuration](Platform-Configuration)
+- [Security](Security)
 
-**Reference**
-- [[API-Reference|API Reference]]
-- [[Platform-Configuration|Platform Configuration]]
-- [[Security]]
+## Platform Guides (한글)
+- [Notion](Platform-Notion)
+- [GitHub Wiki](Platform-GitHub-Wiki)
+- [Obsidian](Platform-Obsidian)
+- [Confluence](Platform-Confluence)
+- [Slack](Platform-Slack)
+- [Discord](Platform-Discord)
 
-**Platform Guides (한글)**
-- [[Platform-Notion|Notion]]
-- [[Platform-GitHub-Wiki|GitHub Wiki]]
-- [[Platform-Obsidian|Obsidian]]
-- [[Platform-Confluence|Confluence]]
-- [[Platform-Slack|Slack]]
-- [[Platform-Discord|Discord]]
+## Platform Guides (EN)
+- [Notion](Platform-Notion-EN)
+- [GitHub Wiki](Platform-GitHub-Wiki-EN)
+- [Obsidian](Platform-Obsidian-EN)
+- [Confluence](Platform-Confluence-EN)
+- [Slack](Platform-Slack-EN)
+- [Discord](Platform-Discord-EN)
 
-**Platform Guides (EN)**
-- [[Platform-Notion-EN|Notion]]
-- [[Platform-GitHub-Wiki-EN|GitHub Wiki]]
-- [[Platform-Obsidian-EN|Obsidian]]
-- [[Platform-Confluence-EN|Confluence]]
-- [[Platform-Slack-EN|Slack]]
-- [[Platform-Discord-EN|Discord]]
+## Resources
+- [Blog (EN)](Blog-English)
+- [Blog (KR)](Blog-Korean)
 
-**Resources**
-- [[Blog-English|Blog (EN)]]
-- [[Blog-Korean|Blog (KR)]]
+---
 
 **Links**
 - [GitHub Repository](https://github.com/MUSE-CODE-SPACE/vibe-coding-mcp)
