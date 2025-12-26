@@ -89,6 +89,13 @@ AST-based code analysis with diagram generation.
 - ER diagrams
 - Architecture diagrams
 
+**AI-Powered Mode (v2.5):**
+- Enable with `useAI: true` parameter
+- AI-powered code quality analysis
+- Security vulnerability detection
+- Performance issue identification
+- AI-generated improvement suggestions
+
 ## Additional Features
 
 ### Multi-language Support
@@ -106,12 +113,18 @@ AST-based code analysis with diagram generation.
 - Command injection prevention
 - Network timeout and retry
 
-### AI-Powered Analysis (v2.4)
+### AI-Powered Analysis (v2.4+)
 - **Claude AI Integration**: Uses Anthropic Claude API for enhanced analysis
 - **Smart Summarization**: AI extracts design decisions with deep understanding
 - **Insights & Recommendations**: Generates actionable insights from conversations
 - **Fallback Support**: Automatic fallback to pattern-based analysis when AI unavailable
 - **Optional Feature**: Enable with `useAI: true` parameter (requires ANTHROPIC_API_KEY)
+
+### AI Code Analysis (v2.5)
+- **AI-Powered Code Review**: Deep code analysis for quality, security, and performance
+- **Issue Detection**: Identify potential bugs, security vulnerabilities, and code smells
+- **Improvement Suggestions**: AI-generated recommendations for better code
+- **Combined Analysis**: Works alongside AST analysis for comprehensive results
 
 ## Demo Scenarios
 
