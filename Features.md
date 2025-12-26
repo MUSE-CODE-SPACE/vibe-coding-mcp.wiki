@@ -23,6 +23,12 @@ Extracts architectural and design decisions from conversation logs.
 - Alternative options considered
 - Category (architecture, library, pattern, etc.)
 
+**AI-Powered Mode (v2.4):**
+- Enable with `useAI: true` parameter
+- Uses Claude AI for enhanced analysis
+- Provides AI-generated insights and recommendations
+- Automatic fallback to pattern-based analysis when AI unavailable
+
 ### 3. Document Generation (`muse_generate_dev_document`)
 
 Generates various types of development documents.
@@ -99,6 +105,13 @@ AST-based code analysis with diagram generation.
 - SSRF protection
 - Command injection prevention
 - Network timeout and retry
+
+### AI-Powered Analysis (v2.4)
+- **Claude AI Integration**: Uses Anthropic Claude API for enhanced analysis
+- **Smart Summarization**: AI extracts design decisions with deep understanding
+- **Insights & Recommendations**: Generates actionable insights from conversations
+- **Fallback Support**: Automatic fallback to pattern-based analysis when AI unavailable
+- **Optional Feature**: Enable with `useAI: true` parameter (requires ANTHROPIC_API_KEY)
 
 ## Demo Scenarios
 

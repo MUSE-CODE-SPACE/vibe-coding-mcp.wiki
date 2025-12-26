@@ -45,28 +45,53 @@ Collects code blocks and conversation summaries into structured context.
 
 ## muse_summarize_design_decisions
 
-Extracts design decisions from conversation logs.
+Extracts design decisions from conversation logs. Supports both pattern-based and AI-powered analysis.
 
 ### Parameters
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `conversationLog` | string | Yes | The conversation log text |
-| `focusAreas` | string[] | No | Areas to focus on (architecture, performance, etc.) |
+| Parameter | Type | Required | Default | Description |
+|-----------|------|----------|---------|-------------|
+| `conversationLog` | string | Yes | - | The conversation log text |
+| `projectContext` | string | No | - | Additional project context |
+| `language` | string | No | "auto" | "en", "ko", or "auto" |
+| `includeImportanceScore` | boolean | No | true | Include importance scoring |
+| `extractRelatedCode` | boolean | No | true | Extract related code blocks |
+| `maxDecisions` | number | No | 20 | Maximum decisions to extract (1-50) |
+| `useAI` | boolean | No | false | Enable AI-powered analysis |
+
+### AI Mode (v2.4)
+
+When `useAI: true`:
+- Requires `ANTHROPIC_API_KEY` environment variable
+- Uses Claude AI for deep semantic analysis
+- Returns additional `aiInsights` and `aiRecommendations` fields
+- Automatically falls back to pattern-based analysis if AI unavailable
 
 ### Response
 
-Returns an array of DesignDecision objects:
-
 ```typescript
 {
-  id: string;
-  title: string;
-  description: string;
-  rationale: string;
-  alternatives: string[];
-  category: "architecture" | "library" | "pattern" | "implementation";
-  timestamp: string;
+  decisions: Array<{
+    id: string;
+    title: string;
+    description: string;
+    rationale: string;
+    alternatives: string[];
+    category: "architecture" | "library" | "pattern" | "implementation" | "other";
+    timestamp: string;
+    importanceScore?: number;  // 0-1, when includeImportanceScore: true
+    relatedCode?: string[];    // when extractRelatedCode: true
+  }>;
+  stats: {
+    totalDecisions: number;
+    byCategory: Record<string, number>;
+    byImportance: Record<string, number>;
+    topKeywords: string[];
+  };
+  summary: string;
+  usedAI: boolean;
+  aiInsights?: string[];        // when useAI: true
+  aiRecommendations?: string[]; // when useAI: true
 }
 ```
 

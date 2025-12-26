@@ -45,28 +45,53 @@
 
 ## muse_summarize_design_decisions
 
-대화 로그에서 설계 결정을 추출합니다.
+대화 로그에서 설계 결정을 추출합니다. 패턴 기반 및 AI 기반 분석을 모두 지원합니다.
 
 ### 파라미터
 
-| 파라미터 | 타입 | 필수 | 설명 |
-|----------|------|------|------|
-| `conversationLog` | string | 예 | 대화 로그 텍스트 |
-| `focusAreas` | string[] | 아니오 | 집중할 영역 (아키텍처, 성능 등) |
+| 파라미터 | 타입 | 필수 | 기본값 | 설명 |
+|----------|------|------|--------|------|
+| `conversationLog` | string | 예 | - | 대화 로그 텍스트 |
+| `projectContext` | string | 아니오 | - | 추가 프로젝트 컨텍스트 |
+| `language` | string | 아니오 | "auto" | "en", "ko", 또는 "auto" |
+| `includeImportanceScore` | boolean | 아니오 | true | 중요도 점수 포함 |
+| `extractRelatedCode` | boolean | 아니오 | true | 관련 코드 블록 추출 |
+| `maxDecisions` | number | 아니오 | 20 | 추출할 최대 결정 수 (1-50) |
+| `useAI` | boolean | 아니오 | false | AI 기반 분석 활성화 |
+
+### AI 모드 (v2.4)
+
+`useAI: true` 사용 시:
+- `ANTHROPIC_API_KEY` 환경변수 필요
+- Claude AI를 사용한 깊은 의미 분석
+- 추가 `aiInsights` 및 `aiRecommendations` 필드 반환
+- AI 사용 불가시 패턴 기반 분석으로 자동 폴백
 
 ### 응답
 
-DesignDecision 객체 배열을 반환합니다:
-
 ```typescript
 {
-  id: string;
-  title: string;
-  description: string;
-  rationale: string;
-  alternatives: string[];
-  category: "architecture" | "library" | "pattern" | "implementation";
-  timestamp: string;
+  decisions: Array<{
+    id: string;
+    title: string;
+    description: string;
+    rationale: string;
+    alternatives: string[];
+    category: "architecture" | "library" | "pattern" | "implementation" | "other";
+    timestamp: string;
+    importanceScore?: number;  // 0-1, includeImportanceScore: true 시
+    relatedCode?: string[];    // extractRelatedCode: true 시
+  }>;
+  stats: {
+    totalDecisions: number;
+    byCategory: Record<string, number>;
+    byImportance: Record<string, number>;
+    topKeywords: string[];
+  };
+  summary: string;
+  usedAI: boolean;
+  aiInsights?: string[];        // useAI: true 시
+  aiRecommendations?: string[]; // useAI: true 시
 }
 ```
 
