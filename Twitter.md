@@ -10,6 +10,7 @@ Claude랑 바이브 코딩하면 코드는 잘 나오는데 문서화는 항상 
 ✨ Vibe Coding MCP
 
 • 코드/설계결정 자동 수집
+• 🆕 AI 기반 스마트 분석
 • README, API 문서 자동 생성
 • Mermaid 다이어그램 생성
 • Notion/GitHub Wiki 발행
@@ -103,6 +104,7 @@ Vibe coding with Claude is great, but documentation always gets left behind 😅
 So I built: ✨ Vibe Coding MCP
 
 • Auto-collect code & design decisions
+• 🆕 AI-powered smart analysis
 • Generate README, API docs
 • Create Mermaid diagrams
 • Publish to Notion/GitHub Wiki

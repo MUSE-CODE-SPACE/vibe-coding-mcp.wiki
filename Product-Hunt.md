@@ -44,7 +44,7 @@ Vibe Coding MCP captures everything automatically:
 
 📝 **7 Documentation Tools**
 - Collect code context from conversations
-- Extract design decisions
+- Extract design decisions (🆕 now with AI mode!)
 - Generate README, API docs, tutorials
 - Create architecture diagrams with Mermaid
 - Publish anywhere

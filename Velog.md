@@ -44,6 +44,7 @@ Claude랑 몇 시간 동안 신나게 코딩했습니다.
 |------|------|
 | 📝 코드 수집 | 세션의 모든 코드 블록 자동 수집 |
 | 💡 설계 결정 추출 | "왜 이렇게 했는지" 자동 정리 |
+| 🤖 AI 분석 | 🆕 Claude AI 기반 스마트 설계 결정 추출 |
 | 📄 문서 생성 | README, API 문서, 튜토리얼 등 6종 |
 | 📊 다이어그램 | Mermaid로 클래스/플로우차트/ER 다이어그램 |
 | 🚀 발행 | Notion, GitHub Wiki, Slack 등 6개 플랫폼 |
@@ -119,7 +120,7 @@ classDiagram
 ## 🔧 7가지 도구
 
 1. **muse_collect_code_context** - 코드 블록과 대화 요약 수집
-2. **muse_summarize_design_decisions** - 설계 결정 추출
+2. **muse_summarize_design_decisions** - 설계 결정 추출 (🆕 AI 모드 지원)
 3. **muse_generate_dev_document** - 문서 생성 (6종)
 4. **muse_normalize_for_platform** - 플랫폼별 포맷 변환
 5. **muse_publish_document** - 외부 플랫폼 발행

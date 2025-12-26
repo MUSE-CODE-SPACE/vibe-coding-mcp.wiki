@@ -23,7 +23,7 @@ Claude와 바이브 코딩할 때 코드는 잘 만들어지는데, 문서화는
 Vibe Coding MCP는 이 문제를 해결합니다:
 
 • 코드 컨텍스트 자동 수집
-• 설계 결정 추출 및 정리
+• 설계 결정 추출 및 정리 (🆕 Claude AI 분석 모드)
 • README, API 문서, 튜토리얼 등 6종 문서 자동 생성
 • AST 분석으로 Mermaid 다이어그램 생성 (클래스, 플로우차트, ER 등)
 • Notion, GitHub Wiki, Confluence, Slack, Discord로 원클릭 발행

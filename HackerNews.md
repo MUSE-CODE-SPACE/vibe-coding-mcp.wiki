@@ -44,7 +44,7 @@ The Solution:
 Vibe Coding MCP is an MCP (Model Context Protocol) server that integrates with Claude Desktop and Claude Code. It provides 7 tools:
 
 1. collect_code_context - Captures code blocks and conversation context
-2. summarize_design_decisions - Extracts the "why" behind decisions
+2. summarize_design_decisions - Extracts the "why" behind decisions (NEW: AI mode with Claude)
 3. generate_dev_document - Creates README, API docs, tutorials, etc.
 4. analyze_code - AST-based analysis with Mermaid diagram generation
 5. normalize_for_platform - Converts to Notion/GitHub Wiki/Obsidian format

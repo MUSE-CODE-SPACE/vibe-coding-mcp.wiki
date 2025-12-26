@@ -37,7 +37,7 @@ So I built **Vibe Coding MCP** to solve this.
 It's an MCP server with 7 tools that automate documentation:
 
 1. **Collect code context** - Gathers all code from your session
-2. **Extract design decisions** - Captures the "why" behind your choices
+2. **Extract design decisions** - Captures the "why" behind your choices (🆕 now with AI mode!)
 3. **Generate documents** - README, API docs, tutorials, changelog, architecture
 4. **Create diagrams** - Mermaid diagrams from AST analysis
 5. **Publish anywhere** - Notion, GitHub Wiki, Confluence, Slack, Discord

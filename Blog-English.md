@@ -28,8 +28,10 @@ Vibe Coding MCP is an MCP server that automatically captures, analyzes, and docu
 **1. Collects Code Context**
 Every code block, every file change, every conversation summary - captured and structured automatically.
 
-**2. Extracts Design Decisions**
+**2. Extracts Design Decisions (AI-Powered)**
 The "why" behind your code is just as important as the "what". Vibe Coding MCP identifies and catalogs architectural decisions, library choices, and design patterns.
+
+🆕 **v2.4 AI Mode**: Leverage Claude AI for smart analysis - get more accurate design decision extraction with AI-generated insights and recommendations.
 
 **3. Generates Documentation**
 Need a README? API docs? Tutorial? Just ask. Choose from 6 document types:
@@ -98,6 +100,7 @@ With Claude Desktop, add to your config:
 | Feature | Description |
 |---------|-------------|
 | 7 Tools | Complete documentation workflow |
+| 🆕 AI Analysis | Claude AI-powered smart design decision extraction |
 | 3 Languages | TypeScript, Python, Go analysis |
 | 5 Diagram Types | Mermaid-based visualization |
 | 6 Platforms | Publish anywhere |
