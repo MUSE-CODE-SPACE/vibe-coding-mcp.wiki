@@ -2,7 +2,7 @@
 
 ## Tools Overview
 
-Vibe Coding MCP provides 7 tools for complete documentation workflow:
+Vibe Coding MCP provides 8 tools for complete documentation workflow:
 
 ### 1. Code Context Collection (`muse_collect_code_context`)
 
@@ -96,6 +96,26 @@ AST-based code analysis with diagram generation.
 - Performance issue identification
 - AI-generated improvement suggestions
 
+### 8. Session History (`muse_session_history`) - v2.6
+
+Manages vibe coding session history for persistent storage and retrieval.
+
+**Actions:**
+- `save` - Create and store a new session
+- `get` - Retrieve a session by ID
+- `update` - Modify an existing session
+- `delete` - Remove a session
+- `list` - List all sessions with filtering and pagination
+- `search` - Search sessions by keyword
+- `stats` - Get storage statistics
+
+**Features:**
+- Persistent JSON file storage (~/.vibe-coding-mcp/sessions/)
+- Store code contexts and design decisions together
+- Tag-based filtering and search
+- Pagination and sorting support
+- Storage statistics and insights
+
 ## Additional Features
 
 ### Multi-language Support
@@ -126,6 +146,13 @@ AST-based code analysis with diagram generation.
 - **Improvement Suggestions**: AI-generated recommendations for better code
 - **Combined Analysis**: Works alongside AST analysis for comprehensive results
 
+### Session History (v2.6)
+- **Persistent Storage**: Save coding sessions to local JSON files
+- **Full Session Data**: Store code contexts, design decisions, and metadata together
+- **Search & Filter**: Find past sessions by keyword, tags, or date
+- **Statistics**: Track total sessions, code contexts, and design decisions
+- **Cross-Session Learning**: Reference past sessions for consistent development
+
 ## Demo Scenarios
 
 ### Generate README and Publish to Notion
@@ -150,4 +177,18 @@ Claude: [Uses summarize_design_decisions → generate_dev_document → normalize
 User: Create a session log for today's work.
 
 Claude: [Uses collect_code_context → create_session_log]
+```
+
+### Save and Search Session History (v2.6)
+
+```
+User: Save today's session for future reference.
+
+Claude: [Uses collect_code_context → summarize_design_decisions → session_history(save)]
+```
+
+```
+User: Find all sessions related to authentication.
+
+Claude: [Uses session_history(search, keyword="authentication")]
 ```

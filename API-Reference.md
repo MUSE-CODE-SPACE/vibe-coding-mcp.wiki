@@ -1,6 +1,6 @@
 # API Reference
 
-Detailed documentation for all 7 MUSE tools.
+Detailed documentation for all 8 MUSE tools.
 
 ## muse_collect_code_context
 
@@ -241,3 +241,121 @@ AST-based code analysis with diagram generation.
   diagram?: string;  // Mermaid syntax
 }
 ```
+
+---
+
+## muse_session_history
+
+Manages vibe coding session history - save, retrieve, search, and manage past sessions. (v2.6)
+
+### Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `action` | string | Yes | Action to perform |
+| `sessionId` | string | Conditional | Session ID (for get/update/delete) |
+| `title` | string | Conditional | Session title (for save) |
+| `summary` | string | Conditional | Session summary (for save) |
+| `tags` | string[] | No | Tags for categorization |
+| `codeContexts` | array | No | Array of code context objects |
+| `designDecisions` | array | No | Array of design decision objects |
+| `metadata` | object | No | Additional metadata |
+| `limit` | number | No | Max results (default: 50) |
+| `offset` | number | No | Skip results (default: 0) |
+| `filterTags` | string[] | No | Filter by tags (for list) |
+| `sortBy` | string | No | Sort field (createdAt/updatedAt/title) |
+| `sortOrder` | string | No | Sort order (asc/desc) |
+| `keyword` | string | Conditional | Search keyword (for search) |
+| `searchIn` | string[] | No | Fields to search (title/summary/tags) |
+
+### Actions
+
+| Action | Required Params | Description |
+|--------|-----------------|-------------|
+| `save` | title, summary | Create a new session |
+| `get` | sessionId | Retrieve a session by ID |
+| `update` | sessionId | Update an existing session |
+| `delete` | sessionId | Delete a session |
+| `list` | - | List all sessions with pagination |
+| `search` | keyword | Search sessions by keyword |
+| `stats` | - | Get storage statistics |
+
+### Example: Save Session
+
+```json
+{
+  "action": "save",
+  "title": "Authentication Feature Implementation",
+  "summary": "Implemented JWT-based authentication with refresh tokens",
+  "tags": ["auth", "security", "feature"],
+  "codeContexts": [
+    {
+      "sessionId": "ctx-1",
+      "timestamp": "2025-12-26T10:00:00Z",
+      "codeBlocks": [
+        { "language": "typescript", "code": "class AuthService {...}" }
+      ],
+      "conversationSummary": "Implemented auth service"
+    }
+  ],
+  "designDecisions": [
+    {
+      "id": "dd-1",
+      "title": "JWT over Sessions",
+      "description": "Chose JWT for stateless authentication",
+      "rationale": "Better scalability for microservices",
+      "category": "architecture",
+      "timestamp": "2025-12-26T10:00:00Z"
+    }
+  ]
+}
+```
+
+### Example: List Sessions
+
+```json
+{
+  "action": "list",
+  "limit": 10,
+  "filterTags": ["auth"],
+  "sortBy": "updatedAt",
+  "sortOrder": "desc"
+}
+```
+
+### Example: Search Sessions
+
+```json
+{
+  "action": "search",
+  "keyword": "authentication",
+  "searchIn": ["title", "summary"],
+  "limit": 5
+}
+```
+
+### Response
+
+```typescript
+{
+  success: boolean;
+  action: string;
+  session?: SessionData;      // For save/get/update
+  sessions?: StoredSession[]; // For list/search
+  total?: number;             // For list/search
+  stats?: {                   // For stats action
+    totalSessions: number;
+    totalCodeContexts: number;
+    totalDesignDecisions: number;
+    storageDir: string;
+    oldestSession?: string;
+    newestSession?: string;
+  };
+  message?: string;
+  error?: string;
+}
+```
+
+### Storage Location
+
+Sessions are stored in `~/.vibe-coding-mcp/sessions/` as JSON files.

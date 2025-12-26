@@ -2,7 +2,7 @@
 
 ## 도구 개요
 
-Vibe Coding MCP는 완전한 문서화 워크플로우를 위한 7가지 도구를 제공합니다:
+Vibe Coding MCP는 완전한 문서화 워크플로우를 위한 8가지 도구를 제공합니다:
 
 ### 1. 코드 컨텍스트 수집 (`muse_collect_code_context`)
 
@@ -96,6 +96,26 @@ Markdown을 플랫폼별 형식으로 변환합니다.
 - 성능 이슈 식별
 - AI 생성 개선 제안
 
+### 8. 세션 히스토리 (`muse_session_history`) - v2.6
+
+영구 저장 및 조회를 위한 바이브 코딩 세션 히스토리 관리.
+
+**액션:**
+- `save` - 새 세션 생성 및 저장
+- `get` - ID로 세션 조회
+- `update` - 기존 세션 수정
+- `delete` - 세션 삭제
+- `list` - 필터링 및 페이지네이션으로 모든 세션 목록
+- `search` - 키워드로 세션 검색
+- `stats` - 스토리지 통계 조회
+
+**기능:**
+- 영구 JSON 파일 저장 (~/.vibe-coding-mcp/sessions/)
+- 코드 컨텍스트와 설계 결정을 함께 저장
+- 태그 기반 필터링 및 검색
+- 페이지네이션 및 정렬 지원
+- 스토리지 통계 및 인사이트
+
 ## 추가 기능
 
 ### 다국어 지원
@@ -126,6 +146,13 @@ Markdown을 플랫폼별 형식으로 변환합니다.
 - **개선 제안**: AI가 생성한 더 나은 코드를 위한 권장사항
 - **통합 분석**: AST 분석과 함께 작동하여 종합적인 결과 제공
 
+### 세션 히스토리 (v2.6)
+- **영구 저장**: 코딩 세션을 로컬 JSON 파일로 저장
+- **전체 세션 데이터**: 코드 컨텍스트, 설계 결정, 메타데이터를 함께 저장
+- **검색 & 필터**: 키워드, 태그, 날짜로 과거 세션 찾기
+- **통계**: 총 세션, 코드 컨텍스트, 설계 결정 추적
+- **세션 간 학습**: 일관된 개발을 위해 과거 세션 참조
+
 ## 데모 시나리오
 
 ### README 생성 후 Notion에 발행
@@ -150,4 +177,18 @@ Claude: [summarize_design_decisions → generate_dev_document → normalize_for_
 사용자: 오늘 작업 세션 로그 만들어줘.
 
 Claude: [collect_code_context → create_session_log 사용]
+```
+
+### 세션 히스토리 저장 및 검색 (v2.6)
+
+```
+사용자: 오늘 세션 나중에 볼 수 있게 저장해줘.
+
+Claude: [collect_code_context → summarize_design_decisions → session_history(save) 사용]
+```
+
+```
+사용자: 인증 관련 세션 찾아줘.
+
+Claude: [session_history(search, keyword="인증") 사용]
 ```

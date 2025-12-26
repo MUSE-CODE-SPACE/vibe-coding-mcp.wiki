@@ -1,6 +1,6 @@
 # API 레퍼런스
 
-7개 MUSE 도구에 대한 상세 문서입니다.
+8개 MUSE 도구에 대한 상세 문서입니다.
 
 ## muse_collect_code_context
 
@@ -241,3 +241,99 @@
   diagram?: string;  // Mermaid 문법
 }
 ```
+
+---
+
+## muse_session_history
+
+바이브 코딩 세션 히스토리를 관리합니다 - 저장, 조회, 검색, 관리. (v2.6)
+
+### 파라미터
+
+| 파라미터 | 타입 | 필수 | 설명 |
+|----------|------|------|------|
+| `action` | string | 예 | 수행할 액션 |
+| `sessionId` | string | 조건부 | 세션 ID (get/update/delete용) |
+| `title` | string | 조건부 | 세션 제목 (save용) |
+| `summary` | string | 조건부 | 세션 요약 (save용) |
+| `tags` | string[] | 아니오 | 분류용 태그 |
+| `codeContexts` | array | 아니오 | 코드 컨텍스트 객체 배열 |
+| `designDecisions` | array | 아니오 | 설계 결정 객체 배열 |
+| `metadata` | object | 아니오 | 추가 메타데이터 |
+| `limit` | number | 아니오 | 최대 결과 수 (기본: 50) |
+| `offset` | number | 아니오 | 건너뛸 결과 수 (기본: 0) |
+| `filterTags` | string[] | 아니오 | 태그로 필터 (list용) |
+| `sortBy` | string | 아니오 | 정렬 필드 (createdAt/updatedAt/title) |
+| `sortOrder` | string | 아니오 | 정렬 순서 (asc/desc) |
+| `keyword` | string | 조건부 | 검색 키워드 (search용) |
+| `searchIn` | string[] | 아니오 | 검색 대상 필드 (title/summary/tags) |
+
+### 액션
+
+| 액션 | 필수 파라미터 | 설명 |
+|------|---------------|------|
+| `save` | title, summary | 새 세션 생성 |
+| `get` | sessionId | ID로 세션 조회 |
+| `update` | sessionId | 기존 세션 수정 |
+| `delete` | sessionId | 세션 삭제 |
+| `list` | - | 페이지네이션으로 모든 세션 목록 |
+| `search` | keyword | 키워드로 세션 검색 |
+| `stats` | - | 스토리지 통계 조회 |
+
+### 예시: 세션 저장
+
+```json
+{
+  "action": "save",
+  "title": "인증 기능 구현",
+  "summary": "JWT 기반 인증 및 리프레시 토큰 구현",
+  "tags": ["인증", "보안", "기능"],
+  "codeContexts": [
+    {
+      "sessionId": "ctx-1",
+      "timestamp": "2025-12-26T10:00:00Z",
+      "codeBlocks": [
+        { "language": "typescript", "code": "class AuthService {...}" }
+      ],
+      "conversationSummary": "인증 서비스 구현"
+    }
+  ]
+}
+```
+
+### 예시: 세션 검색
+
+```json
+{
+  "action": "search",
+  "keyword": "인증",
+  "searchIn": ["title", "summary"],
+  "limit": 5
+}
+```
+
+### 응답
+
+```typescript
+{
+  success: boolean;
+  action: string;
+  session?: SessionData;      // save/get/update 시
+  sessions?: StoredSession[]; // list/search 시
+  total?: number;             // list/search 시
+  stats?: {                   // stats 액션 시
+    totalSessions: number;
+    totalCodeContexts: number;
+    totalDesignDecisions: number;
+    storageDir: string;
+    oldestSession?: string;
+    newestSession?: string;
+  };
+  message?: string;
+  error?: string;
+}
+```
+
+### 저장 위치
+
+세션은 `~/.vibe-coding-mcp/sessions/`에 JSON 파일로 저장됩니다.
