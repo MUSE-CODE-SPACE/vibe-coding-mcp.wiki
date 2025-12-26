@@ -6,21 +6,21 @@
 - [[Features]]
 
 **Reference**
-- [[API Reference]]
-- [[Platform Configuration]]
+- [[API-Reference|API Reference]]
+- [[Platform-Configuration|Platform Configuration]]
 - [[Security]]
 
 **Platform Guides**
-- [[Platform Notion|Notion]]
-- [[Platform GitHub Wiki|GitHub Wiki]]
-- [[Platform Obsidian|Obsidian]]
-- [[Platform Confluence|Confluence]]
-- [[Platform Slack|Slack]]
-- [[Platform Discord|Discord]]
+- [[Platform-Notion|Notion]]
+- [[Platform-GitHub-Wiki|GitHub Wiki]]
+- [[Platform-Obsidian|Obsidian]]
+- [[Platform-Confluence|Confluence]]
+- [[Platform-Slack|Slack]]
+- [[Platform-Discord|Discord]]
 
 **Resources**
-- [[Blog English|Blog (EN)]]
-- [[Blog Korean|Blog (KR)]]
+- [[Blog-English|Blog (EN)]]
+- [[Blog-Korean|Blog (KR)]]
 
 **Links**
 - [GitHub Repository](https://github.com/MUSE-CODE-SPACE/vibe-coding-mcp)
