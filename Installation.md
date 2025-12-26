@@ -2,13 +2,27 @@
 
 ## Claude Code (Recommended)
 
-The easiest way to install Vibe Coding MCP is using Claude Code:
+The easiest way to install Vibe Coding MCP:
 
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 This command registers the MCP server with Claude Code using the stdio transport.
+
+## npm
+
+Install globally via npm:
+
+```bash
+npm install -g vibe-coding-mcp
+```
+
+Then run directly:
+
+```bash
+npx vibe-coding-mcp
+```
 
 ## Claude Desktop
 
@@ -27,7 +41,7 @@ Location: `%APPDATA%\Claude\claude_desktop_config.json`
   "mcpServers": {
     "vibe-coding-mcp": {
       "command": "npx",
-      "args": ["github:MUSE-CODE-SPACE/vibe-coding-mcp"],
+      "args": ["vibe-coding-mcp"],
       "env": {
         "NOTION_API_KEY": "your_notion_api_key_here",
         "NOTION_DATABASE_ID": "your_database_id_here"
@@ -35,20 +49,6 @@ Location: `%APPDATA%\Claude\claude_desktop_config.json`
     }
   }
 }
-```
-
-## npm Installation
-
-For local development or custom integrations:
-
-```bash
-npm install vibe-coding-mcp
-```
-
-Then run directly:
-
-```bash
-npx vibe-coding-mcp
 ```
 
 ## Verification
@@ -61,6 +61,6 @@ Claude should list all 7 MUSE tools.
 
 ## Next Steps
 
-- [[Platform Configuration]] - Set up Notion, GitHub Wiki, or other platforms
-- [[Features]] - Learn about all available features
-- [[API Reference]] - Detailed tool documentation
+- [Platform Configuration](Platform-Configuration) - Set up Notion, GitHub Wiki, or other platforms
+- [Features](Features) - Learn about all available features
+- [API Reference](API-Reference) - Detailed tool documentation

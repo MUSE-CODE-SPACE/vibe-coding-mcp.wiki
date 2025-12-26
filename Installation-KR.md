@@ -2,13 +2,27 @@
 
 ## Claude Code (권장)
 
-Vibe Coding MCP를 설치하는 가장 쉬운 방법은 Claude Code를 사용하는 것입니다:
+Vibe Coding MCP를 설치하는 가장 쉬운 방법:
 
 ```bash
-claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
+claude mcp add vibe-coding-mcp npx vibe-coding-mcp
 ```
 
 이 명령은 stdio 트랜스포트를 사용하여 MCP 서버를 Claude Code에 등록합니다.
+
+## npm
+
+npm을 통해 전역 설치:
+
+```bash
+npm install -g vibe-coding-mcp
+```
+
+직접 실행:
+
+```bash
+npx vibe-coding-mcp
+```
 
 ## Claude Desktop
 
@@ -27,7 +41,7 @@ claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
   "mcpServers": {
     "vibe-coding-mcp": {
       "command": "npx",
-      "args": ["github:MUSE-CODE-SPACE/vibe-coding-mcp"],
+      "args": ["vibe-coding-mcp"],
       "env": {
         "NOTION_API_KEY": "your_notion_api_key_here",
         "NOTION_DATABASE_ID": "your_database_id_here"
@@ -35,20 +49,6 @@ claude mcp add vibe-coding-mcp npx github:MUSE-CODE-SPACE/vibe-coding-mcp
     }
   }
 }
-```
-
-## npm 설치
-
-로컬 개발이나 커스텀 연동을 위해:
-
-```bash
-npm install vibe-coding-mcp
-```
-
-직접 실행:
-
-```bash
-npx vibe-coding-mcp
 ```
 
 ## 확인
